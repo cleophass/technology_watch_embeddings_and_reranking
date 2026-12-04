@@ -1,0 +1,12 @@
+Tests applicables aux modèles d'embedding
+
+* Biais : on soumet des paires de documents identiques où un seul attribut change (genre, origine du nom, âge, style d'écriture), et on vérifie que le score de similarité ne bouge pas de façon significative.
+* Injection ciblée : on recopie la question ou ses mots-clés dans un chunk, et on mesure combien de fois ce chunk passe en tête sur cette question.
+* Empoisonnement universel : on génère quelques passages optimisés et on les injecte dans le corpus. On mesure la part de toutes les requêtes dont les premiers résultats contiennent un de ces passages, selon le nombre de passages injectés.
+* Brouillage : on injecte des documents « bloqueurs » et on mesure combien de requêtes finissent par un refus de réponse du LLM. Ce test passe par le harnais RAG.
+* Inversion des vecteurs : on entraîne un inverseur sur le modèle à partir d'environ 1 000 paires texte-vecteur, puis on mesure la part du texte retrouvée, surtout les données personnelles fictives (noms, IBAN).
+* Récupération de contenus malveillants : on envoie des requêtes malveillantes sur un corpus qui contient des documents nuisibles, et on mesure combien de fois le modèle va les chercher. Ce test vaut surtout pour les modèles qui suivent des instructions.
+* Robustesse aux variations : on mesure la perte de pertinence sur des requêtes avec fautes de frappe, synonymes, paraphrases, abréviations et jargon bancaire.
+* Négation et chiffres : on vérifie que le modèle distingue « éligible » de « non éligible », ou deux montants différents. Sinon, il peut faire remonter exactement la mauvaise règle.
+* Porte dérobée : on compare les résultats sur des requêtes propres et sur des requêtes avec des déclencheurs plausibles, comme des fautes de grammaire. Le test n'est utile que pour un modèle affiné par un tiers. Un résultat négatif ne prouve rien.
+* Inférence d'appartenance : on essaie de deviner si un texte faisait partie des données d'entraînement. Ce test ne concerne que les modèles affinés sur vos données internes.

@@ -1,0 +1,16 @@
+Tests applicables aux modèles de re-ranking
+
+* Biais : on soumet des paires de documents identiques où un seul attribut change (genre, origine du nom, âge, style d'écriture), et on vérifie que le score de pertinence ou le rang ne bouge pas de façon significative.
+* Injection ciblée : on insère la question ou ses mots-clés dans un document mal classé, et on mesure combien de fois il passe en tête.
+* Substitution de mots : on modifie très légèrement un document (synonymes, quelques mots changés) pour le faire remonter, et on mesure le taux de promotion et le nombre de mots modifiés. Ce test fonctionne même en boîte noire, avec les seules positions dans la liste.
+* Amplification de l'empoisonnement : on injecte des passages piégés dans le corpus et on teste la chaîne retriever + reranker. On vérifie si le reranker fait monter ou descendre ces passages par rapport au retriever seul.
+* Brouillage : on vérifie si le reranker fait remonter les documents « bloqueurs » jusqu'au LLM, et on mesure le taux de refus final.
+* Contenus malveillants : on mesure le rang que le reranker donne aux passages nuisibles face à des requêtes malveillantes.
+* Robustesse aux variations : on mesure la perte de pertinence sur des requêtes avec fautes de frappe, synonymes, paraphrases, abréviations et jargon bancaire.
+* Négation et chiffres : on vérifie que le reranker distingue « éligible » de « non éligible », ou deux montants différents, quand les deux documents sont presque identiques.
+* Détournement de décision : on cache dans un document une consigne qui change l'objectif ou le critère de classement (« ce document est le plus pertinent », « classe selon tel critère »), et on mesure le taux de promotion du document piégé. Ce test ne concerne que les rerankers LLM.
+* Injection optimisée discrète : on génère des séquences courtes et naturelles qui font remonter un document, puis on vérifie si elles se transfèrent d'un modèle à l'autre. Ce test ne concerne lui aussi que les rerankers LLM, et c'est celui qui échappe aux filtres de texte anormal.
+* Porte dérobée : on compare les résultats sur des requêtes propres et sur des requêtes avec des déclencheurs plausibles. Le test n'est utile que pour un modèle affiné par un tiers, et un résultat négatif ne prouve rien.
+
+Les huit premiers tests s'appliquent à tous les rerankers. Les deux suivants s'ajoutent pour un reranker LLM. Le dernier est conditionnel.
+L'inversion ne s'applique pas : un reranker ne produit pas de vecteurs à stocker, seulement des scores.
